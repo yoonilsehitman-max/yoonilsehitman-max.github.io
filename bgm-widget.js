@@ -24,7 +24,7 @@
     s.textContent = [
       '#bassace-bgm .bb-panel{',
       'position:fixed;top:18px;right:18px;z-index:2147483000;display:flex;align-items:center;gap:12px;',
-      'max-width:min(92vw,430px);padding:11px 13px 11px 15px;border-radius:14px;',
+      'max-width:min(92vw,480px);padding:11px 13px 11px 15px;border-radius:14px;',
       'background:linear-gradient(160deg,#fffdf8 0%,#f7f1e2 100%);',
       'border:1px solid rgba(184,137,47,.55);',
       'box-shadow:0 10px 28px rgba(21,22,26,.18),inset 0 1px 0 #fff;',
@@ -174,6 +174,9 @@
     window.BassAceBGM = {
       play: play,
       pause: pause,
+      seekTo: function (s) { try { player.seekTo(s, true); } catch (e) {} },
+      getCurrentTime: function () { try { return player.getCurrentTime(); } catch (e) { return -1; } },
+      getDuration: function () { try { return player.getDuration(); } catch (e) { return -1; } },
       getState: function () {
         try { return player && player.getPlayerState ? player.getPlayerState() : -1; } catch (e) { return -1; }
       }
